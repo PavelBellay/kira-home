@@ -11,1786 +11,217 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <style>
-
-/* =========================================================
-   VARIABLES
-========================================================= */
-
-:root {
-    --bg: #070c0a;
-    --room: #0d1511;
-    --room2: #111c16;
-
-    --green: #9bc3a7;
-    --green-bright: #c1dfca;
-
-    --pink: #d2a8bd;
-    --blue: #a6c9d9;
-
-    --text: #e8eee9;
-    --muted: #87958c;
-
-    --glass: rgba(20, 32, 26, .76);
-    --border: rgba(185, 220, 200, .10);
-}
-
-
-/* =========================================================
-   RESET
-========================================================= */
-
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Manrope", sans-serif;
-    overflow-x: hidden;
-    transition: background 1.5s ease, filter 1.5s ease;
-}
-
-button {
-    font-family: inherit;
-}
-
-
-/* =========================================================
-   AMBIENT LIGHT
-========================================================= */
-
-.ambient {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 0;
-}
-
-.glow {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    border-radius: 50%;
-    filter: blur(120px);
-    opacity: .07;
-}
-
-.glow.green {
-    background: #75b38b;
-    left: -300px;
-    top: -250px;
-    animation: greenFloat 24s ease-in-out infinite alternate;
-}
-
-.glow.pink {
-    background: #d497b5;
-    right: -350px;
-    top: 20%;
-    animation: pinkFloat 28s ease-in-out infinite alternate;
-}
-
-.glow.blue {
-    background: #8dbed3;
-    left: 30%;
-    bottom: -400px;
-    animation: blueFloat 32s ease-in-out infinite alternate;
-}
-
-@keyframes greenFloat {
-    to {
-        transform: translate(220px, 160px) scale(1.15);
-    }
-}
-
-@keyframes pinkFloat {
-    to {
-        transform: translate(-190px, 100px) scale(1.18);
-    }
-}
-
-@keyframes blueFloat {
-    to {
-        transform: translate(130px, -180px) scale(1.2);
-    }
-}
-
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 68px;
-    padding: 0 5vw;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    background: rgba(7, 12, 10, .55);
-    backdrop-filter: blur(22px);
-
-    border-bottom: 1px solid rgba(255,255,255,.025);
-
-    z-index: 100;
-}
-
-.logo {
-    color: var(--green);
-    font-size: 12px;
-    letter-spacing: .12em;
-}
-
-.clock {
-    color: var(--muted);
-    font-size: 11px;
-    text-align: right;
-    line-height: 1.45;
-}
-
-
-/* =========================================================
-   HERO
-========================================================= */
-
-.hero {
-    min-height: 100vh;
-
-    position: relative;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-
-    text-align: center;
-
-    padding: 100px 20px;
-
-    z-index: 2;
-}
-
-.nickname {
-    color: var(--green);
-    font-size: 12px;
-    letter-spacing: .12em;
-    margin-bottom: 30px;
-
-    animation: appear 1.4s ease forwards;
-}
-
-.hero h1 {
-    font-family: "Playfair Display", serif;
-
-    font-size: clamp(60px, 10vw, 110px);
-
-    font-weight: 400;
-
-    letter-spacing: -.06em;
-    line-height: .9;
-
-    margin-bottom: 35px;
-
-    background:
-        linear-gradient(
-            110deg,
-            var(--green-bright),
-            var(--pink),
-            var(--blue),
-            var(--green-bright)
-        );
-
-    background-size: 300% auto;
-
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    animation:
-        appear 1.5s ease .15s forwards,
-        gradientMove 14s ease-in-out infinite;
-}
-
-@keyframes gradientMove {
-    0%,100% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-}
-
-.hero p {
-    max-width: 540px;
-
-    color: var(--muted);
-
-    line-height: 1.9;
-
-    font-size: 14px;
-
-    animation: appear 1.5s ease .35s forwards;
-
-    opacity: 0;
-}
-
-.hero-buttons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 12px;
-
-    margin-top: 40px;
-
-    animation: appear 1.5s ease .55s forwards;
-
-    opacity: 0;
-}
-
-.hero button,
-.primary-button {
-    padding: 14px 26px;
-
-    border-radius: 100px;
-
-    border: 1px solid rgba(170,210,190,.16);
-
-    background: rgba(130,170,145,.06);
-
-    color: var(--text);
-
-    cursor: pointer;
-
-    transition: .35s;
-}
-
-.hero button:hover,
-.primary-button:hover {
-    transform: translateY(-3px);
-
-    background: rgba(160,200,175,.11);
-
-    border-color: rgba(170,210,190,.3);
-}
-
-.discord-button {
-    border-color: rgba(210,168,189,.18) !important;
-}
-
-@keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(18px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-
-/* =========================================================
-   COMMON SECTIONS
-========================================================= */
-
-.room-section,
-.time-section,
-.care-section,
-.breathe-section,
-.light-section {
-    position: relative;
-    z-index: 2;
-}
-
-.section-intro,
-.time-section,
-.care-section,
-.breathe-section,
-.light-section {
-    width: min(1000px, 88%);
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.section-intro {
-    margin-bottom: 45px;
-}
-
-.section-number {
-    color: var(--green);
-    font-size: 11px;
-    letter-spacing: .15em;
-    margin-bottom: 15px;
-}
-
-.section-title {
-    font-family: "Playfair Display", serif;
-
-    font-size: clamp(38px, 5vw, 60px);
-
-    font-weight: 400;
-
-    letter-spacing: -.04em;
-}
-
-.section-description {
-    color: var(--muted);
-
-    max-width: 550px;
-
-    margin-top: 15px;
-
-    line-height: 1.8;
-
-    font-size: 13px;
-}
-
-
-/* =========================================================
-   ROOM
-========================================================= */
-
-.room-section {
-    padding: 80px 0 140px;
-}
-
-.room {
-    width: min(1000px, 92%);
-
-    height: 590px;
-
-    margin: auto;
-
-    position: relative;
-
-    overflow: hidden;
-
-    border-radius: 32px;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(20,34,27,.7),
-            rgba(7,13,10,.95)
-        );
-
-    border: 1px solid rgba(180,215,195,.10);
-
-    box-shadow:
-        0 50px 120px rgba(0,0,0,.45),
-        inset 0 0 100px rgba(100,150,120,.025);
-}
-
-.room::before {
-    content: "";
-
-    position: absolute;
-
-    width: 700px;
-    height: 400px;
-
-    left: 50%;
-    top: -230px;
-
-    transform: translateX(-50%);
-
-    background:
-        radial-gradient(
-            ellipse,
-            rgba(170,205,180,.08),
-            transparent 65%
-        );
-
-    filter: blur(30px);
-
-    animation: roomLight 12s ease-in-out infinite alternate;
-}
-
-@keyframes roomLight {
-    from {
-        opacity: .5;
-        transform: translateX(-50%) scale(.9);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(-50%) scale(1.1);
-    }
-}
-
-.floor {
-    position: absolute;
-
-    left: 0;
-    right: 0;
-    bottom: 0;
-
-    height: 190px;
-
-    background:
-        linear-gradient(
-            180deg,
-            rgba(16,27,21,.2),
-            rgba(5,10,8,.95)
-        );
-
-    border-top: 1px solid rgba(170,210,190,.025);
-}
-
-
-/* =========================================================
-   WINDOW
-========================================================= */
-
-.window {
-    position: absolute;
-
-    width: 240px;
-    height: 190px;
-
-    top: 70px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(155,194,210,.12),
-            rgba(90,130,120,.08),
-            rgba(20,30,25,.8)
-        );
-
-    border: 7px solid #111b16;
-
-    box-shadow:
-        0 0 50px rgba(140,190,175,.05);
-
-    overflow: hidden;
-}
-
-.window::before {
-    content: "";
-
-    position: absolute;
-
-    inset: 0;
-
-    background:
-        linear-gradient(
-            120deg,
-            transparent 30%,
-            rgba(200,170,190,.08),
-            transparent 60%
-        );
-
-    animation: windowGlow 9s ease-in-out infinite;
-}
-
-@keyframes windowGlow {
-    0%,100% {
-        transform: translateX(-100%);
-    }
-
-    50% {
-        transform: translateX(100%);
-    }
-}
-
-
-/* =========================================================
-   ROOM OBJECTS
-========================================================= */
-
-.object {
-    position: absolute;
-
-    cursor: pointer;
-
-    transition:
-        transform .4s ease,
-        filter .4s ease;
-}
-
-.object::after {
-    content: "";
-
-    position: absolute;
-
-    inset: -15px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle,
-            rgba(160,205,180,.12),
-            transparent 65%
-        );
-
-    opacity: 0;
-
-    transition: .4s;
-
-    pointer-events: none;
-}
-
-.object:hover {
-    transform: translateY(-5px) scale(1.03);
-
-    filter: brightness(1.12);
-}
-
-.object:hover::after {
-    opacity: 1;
-}
-
-
-/* Plant */
-
-.plant {
-    left: 80px;
-    bottom: 90px;
-    font-size: 80px;
-}
-
-
-/* Lamp */
-
-.lamp {
-    left: 50px;
-    top: 70px;
-    font-size: 35px;
-}
-
-
-/* Sofa */
-
-.sofa {
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    bottom: 75px;
-
-    width: 310px;
-    height: 105px;
-
-    border-radius: 40px 40px 18px 18px;
-
-    background:
-        linear-gradient(
-            160deg,
-            #273a30,
-            #17241d
-        );
-
-    box-shadow:
-        0 20px 40px rgba(0,0,0,.4);
-}
-
-.sofa:hover {
-    transform:
-        translateX(-50%)
-        translateY(-5px)
-        scale(1.03);
-}
-
-.sofa::before {
-    content: "";
-
-    position: absolute;
-
-    width: 270px;
-    height: 75px;
-
-    left: 20px;
-    top: -25px;
-
-    border-radius: 28px;
-
-    background: #30483a;
-}
-
-
-/* Computer */
-
-.computer {
-    right: 85px;
-    bottom: 85px;
-    width: 145px;
-}
-
-.monitor {
-    width: 145px;
-    height: 90px;
-
-    border-radius: 9px;
-
-    background:
-        linear-gradient(
-            130deg,
-            rgba(150,190,165,.08),
-            rgba(180,145,180,.08),
-            rgba(130,180,200,.08)
-        );
-
-    border: 5px solid #131d18;
-
-    box-shadow:
-        0 0 30px rgba(150,190,175,.05);
-}
-
-.monitor::after {
-    content: "";
-
-    position: absolute;
-
-    width: 30px;
-    height: 9px;
-
-    background: #18241e;
-
-    left: 58px;
-    bottom: -17px;
-
-    border-radius: 4px;
-}
-
-
-/* Desk */
-
-.desk {
-    right: 60px;
-    bottom: 58px;
-
-    width: 195px;
-    height: 15px;
-
-    background: #19251f;
-
-    border-radius: 8px;
-}
-
-
-/* Notebook */
-
-.notebook {
-    left: 50px;
-    bottom: 45px;
-
-    font-size: 38px;
-
-    opacity: .8;
-}
-
-
-/* Room message */
-
-.room-message {
-    position: absolute;
-
-    left: 50%;
-    top: 320px;
-
-    transform: translateX(-50%);
-
-    text-align: center;
-
-    width: 350px;
-
-    pointer-events: none;
-}
-
-.room-message strong {
-    display: block;
-
-    font-family: "Playfair Display", serif;
-
-    font-size: 26px;
-
-    font-weight: 400;
-
-    color: #c5d9cb;
-}
-
-.room-message span {
-    display: block;
-
-    color: var(--muted);
-
-    font-size: 11px;
-
-    margin-top: 8px;
-}
-
-
-/* =========================================================
-   DISCORD LINK
-========================================================= */
-
-.discord-room {
-    width: min(1000px, 92%);
-
-    margin: 25px auto 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 25px;
-
-    padding: 22px 28px;
-
-    border-radius: 22px;
-
-    background:
-        linear-gradient(
-            100deg,
-            rgba(150,190,165,.055),
-            rgba(210,168,189,.045),
-            rgba(166,201,217,.04)
-        );
-
-    border: 1px solid var(--border);
-}
-
-.discord-room-text strong {
-    display: block;
-
-    font-family: "Playfair Display", serif;
-
-    font-size: 20px;
-
-    font-weight: 400;
-}
-
-.discord-room-text span {
-    display: block;
-
-    color: var(--muted);
-
-    font-size: 11px;
-
-    margin-top: 5px;
-}
-
-.discord-room a {
-    flex-shrink: 0;
-
-    text-decoration: none;
-
-    color: var(--text);
-
-    padding: 11px 18px;
-
-    border-radius: 100px;
-
-    border: 1px solid rgba(210,168,189,.15);
-
-    background: rgba(210,168,189,.05);
-
-    font-size: 12px;
-
-    transition: .3s;
-}
-
-.discord-room a:hover {
-    transform: translateY(-2px);
-
-    background: rgba(210,168,189,.10);
-}
-
-
-/* =========================================================
-   TIME
-========================================================= */
-
-.time-section {
-    padding: 140px 0;
-}
-
-.time-grid {
-    margin-top: 50px;
-
-    display: grid;
-
-    grid-template-columns: 1fr auto 1fr;
-
-    gap: 20px;
-
-    align-items: center;
-}
-
-.time-card {
-    padding: 35px;
-
-    border-radius: 25px;
-
-    background: var(--glass);
-
-    border: 1px solid var(--border);
-
-    backdrop-filter: blur(20px);
-}
-
-.time-card label {
-    display: block;
-
-    color: var(--muted);
-
-    font-size: 11px;
-
-    margin-bottom: 12px;
-}
-
-.time-card strong {
-    display: block;
-
-    color: var(--green-bright);
-
-    font-size: 35px;
-
-    font-weight: 500;
-}
-
-.time-card small {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.time-arrow {
-    color: var(--pink);
-    opacity: .7;
-}
-
-
-/* =========================================================
-   CARE
-========================================================= */
-
-.care-section {
-    padding: 80px 0 140px;
-}
-
-.care-grid {
-    margin-top: 50px;
-
-    display: grid;
-
-    grid-template-columns: 1fr 1fr;
-
-    gap: 20px;
-}
-
-.care-card {
-    position: relative;
-
-    padding: 38px;
-
-    min-height: 260px;
-
-    border-radius: 28px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(150,190,165,.055),
-            rgba(20,32,26,.75)
-        );
-
-    border: 1px solid var(--border);
-
-    overflow: hidden;
-
-    transition: .4s;
-}
-
-.care-card:hover {
-    transform: translateY(-4px);
-
-    border-color: rgba(185,220,200,.16);
-}
-
-.care-icon {
-    font-size: 30px;
-
-    margin-bottom: 25px;
-}
-
-.care-card h3 {
-    font-family: "Playfair Display", serif;
-
-    font-size: 28px;
-
-    font-weight: 400;
-
-    margin-bottom: 13px;
-}
-
-.care-card p {
-    color: var(--muted);
-
-    font-size: 13px;
-
-    line-height: 1.8;
-}
-
-.care-buttons {
-    display: flex;
-
-    flex-wrap: wrap;
-
-    gap: 8px;
-
-    margin-top: 25px;
-}
-
-.soft-button {
-    padding: 9px 15px;
-
-    border-radius: 100px;
-
-    border: 1px solid rgba(185,220,200,.10);
-
-    background: rgba(185,220,200,.035);
-
-    color: var(--text);
-
-    cursor: pointer;
-
-    font-size: 11px;
-
-    transition: .3s;
-}
-
-.soft-button:hover {
-    background: rgba(185,220,200,.08);
-}
-
-
-/* =========================================================
-   BREATHING
-========================================================= */
-
-.breathe-section {
-    padding: 80px 0 150px;
-
-    text-align: center;
-}
-
-.breathe-section .section-description {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.breathing-box {
-    margin: 55px auto 0;
-
-    width: min(620px, 100%);
-
-    padding: 55px 30px;
-
-    border-radius: 32px;
-
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(150,190,165,.06),
-            rgba(10,17,13,.65) 60%
-        );
-
-    border: 1px solid var(--border);
-}
-
-.breath-circle {
-    width: 150px;
-    height: 150px;
-
-    margin: 0 auto 35px;
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            rgba(210,168,189,.30),
-            rgba(166,201,217,.15) 40%,
-            rgba(150,190,165,.08) 70%,
-            transparent 75%
-        );
-
-    box-shadow:
-        0 0 60px rgba(166,201,217,.06);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    transition:
-        transform 4s ease-in-out,
-        box-shadow 4s ease-in-out;
-}
-
-.breath-circle.inhale {
-    transform: scale(1.35);
-
-    box-shadow:
-        0 0 100px rgba(166,201,217,.12);
-}
-
-.breath-circle.exhale {
-    transform: scale(.8);
-}
-
-.breath-label {
-    color: #c8d9cf;
-
-    font-family: "Playfair Display", serif;
-
-    font-size: 24px;
-}
-
-.breath-status {
-    min-height: 25px;
-
-    color: var(--muted);
-
-    font-size: 12px;
-}
-
-.breath-controls {
-    margin-top: 25px;
-
-    display: flex;
-
-    justify-content: center;
-
-    gap: 8px;
-
-    flex-wrap: wrap;
-}
-
-.breath-timer {
-    margin-top: 20px;
-
-    color: rgba(185,220,200,.45);
-
-    font-size: 11px;
-}
-
-
-/* =========================================================
-   LIGHT INTERACTION
-========================================================= */
-
-.light-section {
-    padding: 70px 0 150px;
-
-    text-align: center;
-}
-
-.light-section .section-description {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.light-field {
-    position: relative;
-
-    width: 100%;
-    height: 390px;
-
-    margin-top: 50px;
-
-    border-radius: 30px;
-
-    overflow: hidden;
-
-    cursor: crosshair;
-
-    background:
-        radial-gradient(
-            circle at 50% 50%,
-            rgba(150,190,165,.055),
-            transparent 30%
-        ),
-        #090f0c;
-
-    border: 1px solid var(--border);
-
-    touch-action: none;
-}
-
-.light-orb {
-    position: absolute;
-
-    width: 170px;
-    height: 170px;
-
-    left: 50%;
-    top: 50%;
-
-    transform: translate(-50%, -50%);
-
-    border-radius: 50%;
-
-    background:
-        radial-gradient(
-            circle at 35% 30%,
-            rgba(255,220,235,.38),
-            rgba(210,168,189,.18) 25%,
-            rgba(166,201,217,.14) 45%,
-            rgba(150,190,165,.08) 60%,
-            transparent 72%
-        );
-
-    filter: blur(2px);
-
-    box-shadow:
-        0 0 90px rgba(190,175,200,.08);
-
-    pointer-events: none;
-
-    transition:
-        left 1.5s ease,
-        top 1.5s ease,
-        transform .8s ease;
-}
-
-.light-field.active .light-orb {
-    transform:
-        translate(-50%, -50%)
-        scale(1.35);
-}
-
-.light-hint {
-    position: absolute;
-
-    left: 50%;
-    bottom: 28px;
-
-    transform: translateX(-50%);
-
-    color: rgba(220,230,225,.42);
-
-    font-size: 11px;
-
-    pointer-events: none;
-}
-
-.light-particle {
-    position: absolute;
-
-    width: 5px;
-    height: 5px;
-
-    border-radius: 50%;
-
-    background: rgba(210,190,205,.55);
-
-    pointer-events: none;
-
-    animation: particleFloat 2.2s ease-out forwards;
-}
-
-@keyframes particleFloat {
-    from {
-        opacity: .8;
-
-        transform:
-            translate(0,0)
-            scale(1);
-    }
-
-    to {
-        opacity: 0;
-
-        transform:
-            translate(
-                var(--x),
-                var(--y)
-            )
-            scale(.2);
-    }
-}
-
-
-/* =========================================================
-   TIME CALCULATOR
-========================================================= */
-
-.time-calculator {
-    margin-top: 28px;
-    padding: 32px;
-    border-radius: 28px;
-    background:
-        linear-gradient(130deg,
-            rgba(150,190,165,.045),
-            rgba(210,168,189,.035),
-            rgba(166,201,217,.04)
-        );
-    border: 1px solid var(--border);
-}
-
-.time-calculator-title {
-    font-family: "Playfair Display", serif;
-    font-size: 28px;
-    margin-bottom: 8px;
-}
-
-.time-calculator-text {
-    color: var(--muted);
-    font-size: 12px;
-    line-height: 1.8;
-    max-width: 600px;
-}
-
-.time-calculator-controls {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 12px;
-    margin-top: 24px;
-    align-items: end;
-}
-
-.time-control label {
-    display: block;
-    color: var(--muted);
-    font-size: 10px;
-    margin-bottom: 8px;
-}
-
-.time-control select,
-.time-control input {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 12px 13px;
-    border-radius: 12px;
-    border: 1px solid rgba(185,220,200,.10);
-    background: rgba(10,17,13,.55);
-    color: var(--text);
-    font: inherit;
-    outline: none;
-}
-
-.time-control select:focus,
-.time-control input:focus {
-    border-color: rgba(185,220,200,.25);
-}
-
-.time-convert-button {
-    white-space: nowrap;
-}
-
-.time-result {
-    margin-top: 20px;
-    padding: 22px;
-    border-radius: 18px;
-    background: rgba(185,220,200,.035);
-    border: 1px solid rgba(185,220,200,.07);
-    text-align: center;
-}
-
-.time-result-label {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.time-result-value {
-    margin-top: 4px;
-    font-size: 36px;
-    color: var(--green-bright);
-    font-weight: 500;
-}
-
-.time-result-date {
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-
-/* =========================================================
-   LITTLE GAME
-========================================================= */
-
-.game-section {
-    padding: 70px 0 150px;
-    text-align: center;
-}
-
-.game-section .section-description {
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.game-box {
-    margin: 50px auto 0;
-    width: min(620px, 100%);
-    padding: 30px;
-    border-radius: 30px;
-    background: radial-gradient(circle at center, rgba(150,190,165,.055), rgba(10,17,13,.68) 62%);
-    border: 1px solid var(--border);
-}
-
-.game-field {
-    position: relative;
-    height: 300px;
-    overflow: hidden;
-    border-radius: 22px;
-    background:
-        radial-gradient(circle at 50% 50%, rgba(166,201,217,.045), transparent 32%),
-        #080e0b;
-    border: 1px solid rgba(185,220,200,.07);
-    touch-action: none;
-}
-
-.game-light {
-    position: absolute;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    display: none;
-    transform: translate(-50%, -50%);
-    background: radial-gradient(circle, rgba(255,225,238,.8) 0%, rgba(210,168,189,.32) 30%, rgba(166,201,217,.12) 58%, transparent 75%);
-    box-shadow: 0 0 45px rgba(210,168,189,.16);
-    cursor: pointer;
-}
-
-.game-light.visible {
-    display: block;
-}
-
-.game-message {
-    min-height: 22px;
-    margin-top: 18px;
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.game-stats {
-    display: flex;
-    justify-content: center;
-    gap: 28px;
-    margin-top: 12px;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.game-stats strong {
-    color: var(--text);
-    font-weight: 500;
-}
-
-.game-controls {
-    margin-top: 20px;
-}
-
-@media (max-width: 700px) {
-    .time-calculator-controls {
-        grid-template-columns: 1fr;
-    }
-
-    .time-convert-button {
-        width: 100%;
-    }
-}
-
-
-/* =========================================================
-   APOLOGY
-========================================================= */
-
-.apology {
-    width: min(800px, 88%);
-
-    margin: auto;
-
-    padding: 120px 0;
-
-    text-align: center;
-}
-
-.apology-text {
-    font-family: "Playfair Display", serif;
-
-    font-size: clamp(28px, 5vw, 45px);
-
-    line-height: 1.4;
-
-    color: #c8d7ce;
-}
-
-.apology-sub {
-    margin-top: 25px;
-
-    color: var(--muted);
-
-    font-size: 12px;
-}
-
-
-/* =========================================================
-   HARD MOMENT
-========================================================= */
-
-.hard-section {
-    width: min(800px, 88%);
-
-    margin: auto;
-
-    padding: 80px 0 130px;
-
-    text-align: center;
-}
-
-.hard-button {
-    padding: 16px 25px;
-
-    border-radius: 100px;
-
-    border: 1px solid rgba(210,168,189,.13);
-
-    background:
-        rgba(210,168,189,.035);
-
-    color: #c9d5ce;
-
-    cursor: pointer;
-
-    transition: .4s;
-}
-
-.hard-button:hover {
-    transform: translateY(-3px);
-
-    background:
-        rgba(210,168,189,.075);
-
-    border-color:
-        rgba(210,168,189,.25);
-}
-
-
-/* =========================================================
-   FOOTER
-========================================================= */
-
-footer {
-    padding: 80px 20px 110px;
-
-    text-align: center;
-
-    color: var(--muted);
-
-    font-size: 11px;
-}
-
-footer span {
-    display: block;
-
-    margin-top: 15px;
-
-    color: rgba(150,190,165,.3);
-
-    cursor: pointer;
-
-    transition: .4s;
-}
-
-footer span:hover {
-    color: var(--pink);
-}
-
-
-/* =========================================================
-   MODAL
-========================================================= */
-
-.modal {
-    position: fixed;
-
-    inset: 0;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    padding: 20px;
-
-    background: rgba(3,7,5,.72);
-
-    backdrop-filter: blur(18px);
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    transition: .35s;
-
-    z-index: 200;
-}
-
-.modal.open {
-    opacity: 1;
-
-    visibility: visible;
-}
-
-.modal-box {
-    width: min(560px, 100%);
-
-    padding: 45px;
-
-    border-radius: 28px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(24,39,31,.95),
-            rgba(12,20,16,.97)
-        );
-
-    border: 1px solid rgba(180,215,195,.12);
-
-    box-shadow:
-        0 40px 100px rgba(0,0,0,.55);
-
-    transform: translateY(20px);
-
-    transition: .4s;
-}
-
-.modal.open .modal-box {
-    transform: translateY(0);
-}
-
-.modal-icon {
-    font-size: 32px;
-
-    margin-bottom: 20px;
-}
-
-.modal h3 {
-    font-family: "Playfair Display", serif;
-
-    font-size: 32px;
-
-    font-weight: 400;
-
-    margin-bottom: 15px;
-}
-
-.modal p {
-    color: var(--muted);
-
-    line-height: 1.8;
-
-    font-size: 14px;
-}
-
-.close {
-    margin-top: 30px;
-
-    background: none;
-
-    border: none;
-
-    color: var(--green);
-
-    cursor: pointer;
-}
-
-
-/* =========================================================
-   LIGHTS OUT MODE
-========================================================= */
-
-body.lights-out {
-    background: #020403;
-}
-
-body.lights-out .ambient,
-body.lights-out header,
-body.lights-out .hero,
-body.lights-out .room-section,
-body.lights-out .time-section,
-body.lights-out .care-section,
-body.lights-out .breathe-section,
-body.lights-out .light-section,
-body.lights-out .game-section,
-body.lights-out .apology,
-body.lights-out .hard-section,
-body.lights-out footer {
-    filter: brightness(.28);
-}
-
-body.lights-out .lights-button {
-    filter: brightness(1.8);
-}
-
-.lights-button {
-    position: fixed;
-
-    right: 22px;
-    bottom: 22px;
-
-    z-index: 150;
-
-    width: 45px;
-    height: 45px;
-
-    border-radius: 50%;
-
-    border: 1px solid rgba(185,220,200,.10);
-
-    background: rgba(12,20,16,.8);
-
-    color: #bcd0c3;
-
-    cursor: pointer;
-
-    backdrop-filter: blur(15px);
-
-    transition: .4s;
-}
-
-.lights-button:hover {
-    transform: scale(1.08);
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width: 700px) {
-
-    .hero h1 {
-        font-size: 65px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        width: min(280px, 100%);
-    }
-
-    .hero button {
-        width: 100%;
-    }
-
-    .room {
-        height: 500px;
-    }
-
-    .window {
-        width: 170px;
-        height: 140px;
-    }
-
-    .plant {
-        left: 25px;
-        bottom: 80px;
-        font-size: 60px;
-    }
-
-    .computer {
-        right: 25px;
-        bottom: 85px;
-        transform: scale(.75);
-    }
-
-    .desk {
-        right: 15px;
-    }
-
-    .sofa {
-        width: 210px;
-    }
-
-    .room-message {
-        top: 275px;
-        width: 280px;
-    }
-
-    .room-message strong {
-        font-size: 22px;
-    }
-
-    .discord-room {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .discord-room a {
-        width: 100%;
-        text-align: center;
-    }
-
-    .time-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .time-arrow {
-        display: none;
-    }
-
-    .care-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .care-card {
-        min-height: auto;
-    }
-
-    .modal-box {
-        padding: 32px;
-    }
-
-    .light-field {
-        height: 320px;
-    }
-
-    .game-field {
-        height: 270px;
-    }
-
-}
-
-
-/* =========================================================
-   REDUCED MOTION
-========================================================= */
-
-@media(prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-
+:root{
+  --bg:#071226; --text:#f4f8ff; --muted:#a3b5d3; --ice:#bcd8ff; --blue:#6ea8ff; --deep:#0d2147;
+  --card:linear-gradient(160deg,rgba(35,66,122,.46),rgba(14,32,68,.62));
+  --border:rgba(190,215,255,.16); --radius:24px;
+  --serif:"Playfair Display",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{color:var(--text);font-family:"Manrope",system-ui,sans-serif;overflow-x:hidden;line-height:1.5}
+button,select,input{font-family:inherit}
+:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+
+/* ---------- фон и снег ---------- */
+.ambient{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(900px 600px at 15% -5%,rgba(76,134,232,.30),transparent 70%),
+    radial-gradient(800px 700px at 100% 40%,rgba(120,170,255,.14),transparent 70%),
+    radial-gradient(900px 600px at 30% 110%,rgba(190,220,255,.12),transparent 70%),
+    linear-gradient(180deg,#081530,#071226 55%,#0a1a38)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+
+/* ---------- шапка и гирлянда ---------- */
+header{position:fixed;top:0;left:0;right:0;height:64px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(7,18,38,.66);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);z-index:100}
+.logo{font-size:12px;font-weight:600;letter-spacing:.18em}
+.clock{color:var(--muted);font-size:11px;text-align:right;line-height:1.45}
+.clock div:first-child{color:var(--text);font-size:13px;font-weight:600}
+.garland{position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='26'%3E%3Cpath d='M0 1Q80 25 160 1' fill='none' stroke='%237f9ccc' stroke-opacity='.55'/%3E%3C/svg%3E") repeat-x}
+.garland::before,.garland::after{content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(circle at 40px 12px,#fff 0 2.5px,rgba(255,255,255,.35) 4px,transparent 9px) 0 0/160px 26px repeat-x,
+    radial-gradient(circle at 120px 12px,#fff 0 2.5px,rgba(255,255,255,.35) 4px,transparent 9px) 0 0/160px 26px repeat-x;
+  animation:twinkle 3.6s ease-in-out infinite}
+.garland::after{
+  background:
+    radial-gradient(circle at 80px 14px,#8fc0ff 0 3px,rgba(110,168,255,.45) 5px,transparent 11px) 0 0/160px 26px repeat-x;
+  animation-delay:-1.8s}
+@keyframes twinkle{50%{opacity:.45}}
+
+/* ---------- первый экран ---------- */
+.hero{min-height:100vh;min-height:100svh;position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:110px 20px 80px}
+.nickname{display:flex;align-items:center;gap:14px;color:var(--ice);font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;margin-bottom:28px}
+.nickname::before,.nickname::after{content:"✦";font-size:10px;opacity:.7}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(58px,11vw,128px);letter-spacing:-.035em;line-height:1.05;margin-bottom:28px;padding-bottom:.08em;
+  background:linear-gradient(180deg,#fff 35%,#a9ccff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:520px;color:var(--muted);line-height:1.9;font-size:15px}
+.hero-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px}
+.hero button,.soft-button,.hard-button,.discord-room a,.close{border-radius:100px;cursor:pointer;font-weight:600;transition:transform .25s,background .25s,border-color .25s}
+.hero button{padding:15px 28px;font-size:14px;background:#fff;color:#0b1c3d;border:1px solid #fff}
+.hero button.discord-button{background:rgba(190,215,255,.08);color:var(--text);border-color:rgba(190,215,255,.32)}
+.hero button:hover,.soft-button:hover,.hard-button:hover,.discord-room a:hover{transform:translateY(-2px)}
+
+/* ---------- общие блоки ---------- */
+.room-section,.time-section,.care-section,.breathe-section,.light-section,.game-section,.apology,.hard-section,footer{position:relative;z-index:2}
+.room-section,.time-section,.care-section,.breathe-section,.light-section,.game-section{width:min(1040px,100% - 40px);margin:0 auto;padding:80px 0}
+.section-intro,.time-section>.section-number,.time-section>.section-title,.time-section>.section-description,
+.care-section>.section-number,.care-section>.section-title,.care-section>.section-description{text-align:center}
+.breathe-section,.light-section,.game-section{text-align:center}
+.section-intro{margin-bottom:44px}
+.section-number{color:var(--blue);font-size:11px;font-weight:600;letter-spacing:.22em;margin-bottom:14px}
+.section-title{font-family:var(--serif);font-size:clamp(34px,5vw,52px);line-height:1.2;letter-spacing:-.02em}
+.section-description{color:var(--muted);max-width:540px;margin:14px auto 0;line-height:1.8;font-size:14px}
+.section-description strong{color:var(--text)}
+
+.room,.discord-room,.time-card,.time-calculator,.care-card,.breathing-box,.light-field,.game-box{
+  border:1px solid var(--border);border-radius:var(--radius);background:var(--card);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 24px 60px rgba(2,8,22,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+
+/* ---------- комната ---------- */
+.room{position:relative;overflow:hidden;aspect-ratio:1000/600;container-type:inline-size;
+  background:linear-gradient(180deg,#102a57,#0c2048 70%,#091937 70%,#071430)}
+.room::after{content:"";position:absolute;left:0;right:0;top:70%;height:1px;background:var(--border)}
+.room-lights{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.room-lights circle{animation:twinkle 3s ease-in-out infinite}
+.room-lights circle:nth-of-type(even){animation-delay:-1.5s}
+.window{position:absolute;left:36%;top:13%;width:28%;aspect-ratio:4/3}
+.window svg,.object svg,.tree svg{display:block;width:100%;height:auto;overflow:visible}
+.window .fall{animation:fall 7s linear infinite}
+.window .fall.b{animation-delay:-3.5s}
+@keyframes fall{from{transform:translateY(-150px)}to{transform:translateY(150px)}}
+.object{position:absolute;z-index:2;background:none;border:0;color:inherit;cursor:pointer;transition:transform .3s,filter .3s}
+.object:hover,.object:focus-visible{transform:translateY(-4px);filter:brightness(1.12) drop-shadow(0 0 14px rgba(170,205,255,.55))}
+.tree{position:absolute;right:23%;bottom:23%;width:13%;pointer-events:none;z-index:1}
+.lamp{left:25%;top:30%;width:6%}
+.plant{left:5%;bottom:17%;width:10%}
+.sofa{left:33%;bottom:13%;width:34%}
+.computer{right:4%;bottom:14%;width:18%}
+.notebook{left:18%;bottom:6%;width:9%}
+.room-message{position:absolute;left:50%;top:49%;transform:translateX(-50%);width:60%;text-align:center;pointer-events:none}
+.room-message strong{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(19px,3cqw,30px)}
+.room-message span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+
+.discord-room{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 28px}
+.discord-room-text strong{display:block;font-family:var(--serif);font-weight:400;font-size:21px}
+.discord-room-text span{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.discord-room a{flex-shrink:0;text-decoration:none;padding:12px 22px;font-size:13px;background:#fff;color:#0b1c3d}
+
+/* ---------- время ---------- */
+.time-grid{margin-top:44px;display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center}
+.time-card{padding:30px;text-align:center}
+.time-card label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}
+.time-card strong{display:block;font-size:48px;font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.time-card small{color:var(--ice);font-size:12px}
+.time-arrow{color:var(--blue);font-size:20px}
+.time-calculator{margin-top:18px;padding:32px}
+.time-calculator-title{font-family:var(--serif);font-size:27px;margin-bottom:6px}
+.time-calculator-text{color:var(--muted);font-size:13px;line-height:1.8}
+.time-calculator-controls{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;margin-top:22px;align-items:end}
+.time-control label{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}
+.time-control select,.time-control input{width:100%;height:46px;padding:0 14px;border-radius:14px;border:1px solid var(--border);background:#0a1a39;color:var(--text);font-size:14px;color-scheme:dark}
+.time-convert-button{height:46px}
+.time-result{margin-top:18px;padding:22px;border-radius:18px;background:rgba(190,215,255,.07);text-align:center}
+.time-result-label,.time-result-date{color:var(--muted);font-size:12px}
+.time-result-value{font-size:40px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* ---------- забота ---------- */
+.care-grid{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.care-card{padding:34px;display:flex;flex-direction:column;align-items:flex-start}
+.care-icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(190,215,255,.12);color:var(--ice);margin-bottom:22px}
+.care-icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.care-card h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:10px}
+.care-card p{color:var(--muted);font-size:14px;line-height:1.8}
+.care-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:24px}
+.soft-button{padding:11px 19px;border:1px solid rgba(190,215,255,.28);background:rgba(190,215,255,.08);color:var(--text);font-size:13px}
+.soft-button:hover{background:rgba(190,215,255,.18)}
+
+/* ---------- дыхание ---------- */
+.breathing-box{margin:44px auto 0;width:min(640px,100%);padding:60px 24px 34px}
+.breath-circle{width:156px;height:156px;margin:0 auto 46px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  border:1px solid rgba(220,235,255,.4);
+  background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.42),rgba(130,180,255,.22) 45%,rgba(80,130,220,.1));
+  box-shadow:0 0 50px rgba(120,175,255,.25);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out}
+.breath-circle.inhale{transform:scale(1.3);box-shadow:0 0 90px rgba(150,195,255,.45)}
+.breath-circle.exhale{transform:scale(.8)}
+.breath-label{font-family:var(--serif);font-size:24px}
+.breath-status{min-height:24px;color:var(--muted);font-size:13px}
+.breath-controls{margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.breath-timer{margin-top:18px;color:var(--muted);font-size:12px}
+
+/* ---------- свет и игра ---------- */
+.light-field{position:relative;height:380px;margin-top:44px;overflow:hidden;cursor:crosshair;touch-action:none}
+.light-orb{position:absolute;width:180px;height:180px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.85),rgba(190,220,255,.45) 22%,rgba(110,168,255,.2) 45%,transparent 70%);
+  transition:left 1.5s ease,top 1.5s ease,transform .8s ease}
+.light-field.active .light-orb{transform:translate(-50%,-50%) scale(1.35)}
+.light-hint{position:absolute;left:0;right:0;bottom:24px;color:var(--muted);font-size:12px;pointer-events:none}
+.light-particle{position:absolute;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 8px #bcd8ff;pointer-events:none;animation:particle 2.2s ease-out forwards}
+@keyframes particle{to{opacity:0;transform:translate(var(--x),var(--y)) scale(.2)}}
+.game-box{margin:44px auto 0;width:min(640px,100%);padding:22px 22px 28px}
+.game-field{position:relative;height:300px;overflow:hidden;border-radius:16px;background:#08162f;border:1px solid var(--border);touch-action:none}
+.game-light{position:absolute;width:48px;height:48px;border-radius:50%;display:none;transform:translate(-50%,-50%);cursor:pointer;
+  background:radial-gradient(circle,#fff 0 18%,rgba(190,220,255,.6) 35%,rgba(110,168,255,.2) 55%,transparent 72%)}
+.game-light.visible{display:block}
+.game-message{min-height:22px;margin-top:18px;color:var(--muted);font-size:13px}
+.game-stats{display:flex;justify-content:center;gap:28px;margin-top:8px;color:var(--muted);font-size:12px}
+.game-stats strong{color:var(--text)}
+.game-controls{margin-top:18px}
+
+/* ---------- низ страницы ---------- */
+.apology{width:min(800px,100% - 40px);margin:auto;padding:110px 0 60px;text-align:center}
+.apology::before{content:"❄";display:block;color:var(--blue);font-size:22px;margin-bottom:22px}
+.apology-text{font-family:var(--serif);font-style:italic;font-size:clamp(28px,5vw,44px);line-height:1.4}
+.apology-sub{margin-top:20px;color:var(--muted);font-size:13px}
+.hard-section{text-align:center;padding:50px 20px}
+.hard-button{padding:16px 30px;font-size:14px;border:1px solid rgba(220,235,255,.35);background:rgba(190,215,255,.1);color:var(--text)}
+footer{padding:80px 20px 90px;text-align:center;color:var(--muted);font-size:12px}
+footer span{display:inline-block;margin-top:10px;padding:4px 16px;color:rgba(188,216,255,.5);font-size:20px;cursor:pointer}
+footer span:hover{color:#fff}
+
+/* ---------- окно сообщений ---------- */
+.modal{position:fixed;inset:0;display:flex;padding:20px;overflow-y:auto;background:rgba(3,10,26,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;visibility:hidden;transition:.35s;z-index:200}
+.modal.open{opacity:1;visibility:visible}
+.modal-box{width:min(540px,100%);margin:auto;padding:42px;border-radius:28px;background:linear-gradient(160deg,#17315f,#0c1d40);border:1px solid rgba(190,215,255,.25);box-shadow:0 40px 100px rgba(0,0,0,.5);transform:translateY(18px);transition:.4s}
+.modal.open .modal-box{transform:none}
+.modal-icon{font-size:32px;margin-bottom:18px}
+.modal h3{font-family:var(--serif);font-weight:400;font-size:30px;margin-bottom:14px}
+.modal p{color:#c8d6ee;line-height:1.8;font-size:15px}
+.close{margin-top:28px;padding:10px 22px;background:none;border:1px solid var(--border);color:var(--ice);font-size:13px}
+
+/* ---------- выключенный свет ---------- */
+body.lights-out .ambient,body.lights-out #snow,body.lights-out header,body.lights-out .hero,body.lights-out .room-section,body.lights-out .time-section,
+body.lights-out .care-section,body.lights-out .breathe-section,body.lights-out .light-section,body.lights-out .game-section,
+body.lights-out .apology,body.lights-out .hard-section,body.lights-out footer{filter:brightness(.3)}
+.lights-button{position:fixed;right:20px;bottom:20px;z-index:150;width:46px;height:46px;border-radius:50%;border:1px solid rgba(190,215,255,.28);background:rgba(13,33,71,.88);color:#fff;font-size:17px;cursor:pointer}
+
+/* ---------- телефон ---------- */
+@media(max-width:700px){
+  .room-section,.time-section,.care-section,.breathe-section,.light-section,.game-section{padding:60px 0}
+  .hero-buttons{flex-direction:column;width:min(290px,100%)}
+  .room{aspect-ratio:3/4.3}
+  .window{left:23%;top:12%;width:54%}
+  .room-message{top:44%;width:90%}
+  .tree{right:4%;bottom:31%;width:24%}
+  .lamp{left:7%;top:31%;width:11%}
+  .plant{left:4%;bottom:27%;width:21%}
+  .sofa{left:19%;bottom:19%;width:62%}
+  .computer{right:5%;bottom:3%;width:36%}
+  .notebook{left:7%;bottom:5%;width:20%}
+  .discord-room{flex-direction:column;align-items:stretch;padding:22px}
+  .discord-room a{text-align:center}
+  .time-grid,.care-grid,.time-calculator-controls{grid-template-columns:1fr}
+  .time-arrow{display:none}
+  .time-calculator,.care-card{padding:26px}
+  .modal-box{padding:30px}
+  .light-field{height:320px}
+  .game-field{height:270px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
-
 </style>
 </head>
 
@@ -1802,13 +233,8 @@ body.lights-out .lights-button {
      AMBIENT
 ======================================================= -->
 
-<div class="ambient">
-
-    <div class="glow green"></div>
-    <div class="glow pink"></div>
-    <div class="glow blue"></div>
-
-</div>
+<div class="ambient"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
 
 
 <!-- =======================================================
@@ -1832,6 +258,8 @@ body.lights-out .lights-button {
         </div>
 
     </div>
+
+    <div class="garland" aria-hidden="true"></div>
 
 </header>
 
@@ -1877,7 +305,7 @@ body.lights-out .lights-button {
             class="discord-button"
             onclick="openDiscord()"
         >
-            🏠 в наш Discord
+            в наш Discord
         </button>
 
     </div>
@@ -1917,95 +345,119 @@ body.lights-out .lights-button {
 
     <div class="room">
 
-        <div class="floor"></div>
+        <svg class="room-lights" viewBox="0 0 1000 60" aria-hidden="true">
+            <path d="M0 4Q125 72 250 4Q375 72 500 4Q625 72 750 4Q875 72 1000 4" fill="none" stroke="#6f8fc4" stroke-width="1.5"/>
+            <circle cx="62" cy="24" r="5" fill="#fff"/><circle cx="62" cy="24" r="11" fill="#fff" opacity=".18"/><circle cx="125" cy="38" r="5" fill="#8fc0ff"/><circle cx="125" cy="38" r="11" fill="#8fc0ff" opacity=".18"/><circle cx="188" cy="24" r="5" fill="#fff"/><circle cx="188" cy="24" r="11" fill="#fff" opacity=".18"/><circle cx="312" cy="24" r="5" fill="#8fc0ff"/><circle cx="312" cy="24" r="11" fill="#8fc0ff" opacity=".18"/><circle cx="375" cy="38" r="5" fill="#fff"/><circle cx="375" cy="38" r="11" fill="#fff" opacity=".18"/><circle cx="438" cy="24" r="5" fill="#8fc0ff"/><circle cx="438" cy="24" r="11" fill="#8fc0ff" opacity=".18"/><circle cx="562" cy="24" r="5" fill="#fff"/><circle cx="562" cy="24" r="11" fill="#fff" opacity=".18"/><circle cx="625" cy="38" r="5" fill="#8fc0ff"/><circle cx="625" cy="38" r="11" fill="#8fc0ff" opacity=".18"/><circle cx="688" cy="24" r="5" fill="#fff"/><circle cx="688" cy="24" r="11" fill="#fff" opacity=".18"/><circle cx="812" cy="24" r="5" fill="#8fc0ff"/><circle cx="812" cy="24" r="11" fill="#8fc0ff" opacity=".18"/><circle cx="875" cy="38" r="5" fill="#fff"/><circle cx="875" cy="38" r="11" fill="#fff" opacity=".18"/><circle cx="938" cy="24" r="5" fill="#8fc0ff"/><circle cx="938" cy="24" r="11" fill="#8fc0ff" opacity=".18"/>
+        </svg>
 
-
-        <div class="window"></div>
-
-
-        <!-- Plant -->
-
-        <div
-            class="object plant"
-            onclick="openModal(
-                '🌿',
-                'Растение',
-                'Оно пока маленькое.<br><br>Но это нормально. Некоторые вещи требуют времени.'
-            )"
-        >
-            🪴
+        <div class="window" aria-hidden="true">
+            <svg viewBox="0 0 240 180">
+                <defs>
+                    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b3f7c"/><stop offset="1" stop-color="#6d9fe0"/></linearGradient>
+                    <clipPath id="pane"><rect width="240" height="180" rx="16"/></clipPath>
+                </defs>
+                <g clip-path="url(#pane)">
+                    <rect width="240" height="180" fill="url(#sky)"/>
+                    <circle cx="184" cy="46" r="17" fill="#f6faff"/><circle cx="192" cy="40" r="15" fill="#2a528f"/>
+                    <path d="M0 140Q60 112 130 140T240 132V180H0Z" fill="#cfe0fb"/>
+                    <path d="M0 158Q80 136 150 160T240 154V180H0Z" fill="#fff"/>
+                    <path d="M46 98l16 28h-9l14 24H25l14-24h-9Z" fill="#17376b"/>
+                    <g class="fall"><circle cx="70" cy="161" r="2.8" fill="#fff" opacity="0.5"/><circle cx="104" cy="164" r="2" fill="#fff" opacity="0.95"/><circle cx="158" cy="26" r="2.8" fill="#fff" opacity="0.5"/><circle cx="224" cy="130" r="2" fill="#fff" opacity="0.95"/><circle cx="69" cy="59" r="2.8" fill="#fff" opacity="0.7"/><circle cx="148" cy="150" r="2" fill="#fff" opacity="0.7"/><circle cx="173" cy="48" r="1.5" fill="#fff" opacity="0.95"/><circle cx="48" cy="143" r="2" fill="#fff" opacity="0.95"/><circle cx="13" cy="26" r="1.5" fill="#fff" opacity="0.95"/><circle cx="20" cy="87" r="1.5" fill="#fff" opacity="0.7"/><circle cx="131" cy="162" r="2.8" fill="#fff" opacity="0.7"/><circle cx="192" cy="119" r="2" fill="#fff" opacity="0.95"/><circle cx="215" cy="157" r="2" fill="#fff" opacity="0.5"/><circle cx="103" cy="34" r="1.5" fill="#fff" opacity="0.5"/><circle cx="136" cy="65" r="2" fill="#fff" opacity="0.95"/><circle cx="121" cy="170" r="2" fill="#fff" opacity="0.7"/><circle cx="139" cy="108" r="2.8" fill="#fff" opacity="0.7"/><circle cx="146" cy="159" r="2" fill="#fff" opacity="0.95"/></g><g class="fall b"><circle cx="68" cy="104" r="2" fill="#fff" opacity="0.5"/><circle cx="59" cy="21" r="1.5" fill="#fff" opacity="0.5"/><circle cx="73" cy="139" r="1.5" fill="#fff" opacity="0.7"/><circle cx="174" cy="17" r="2" fill="#fff" opacity="0.7"/><circle cx="126" cy="109" r="2" fill="#fff" opacity="0.95"/><circle cx="59" cy="113" r="1.5" fill="#fff" opacity="0.7"/><circle cx="69" cy="15" r="2.8" fill="#fff" opacity="0.7"/><circle cx="143" cy="114" r="2" fill="#fff" opacity="0.7"/><circle cx="195" cy="39" r="2.8" fill="#fff" opacity="0.7"/><circle cx="34" cy="26" r="2" fill="#fff" opacity="0.95"/><circle cx="222" cy="106" r="1.5" fill="#fff" opacity="0.95"/><circle cx="24" cy="96" r="1.5" fill="#fff" opacity="0.95"/><circle cx="32" cy="137" r="2.8" fill="#fff" opacity="0.95"/><circle cx="63" cy="158" r="1.5" fill="#fff" opacity="0.95"/><circle cx="26" cy="148" r="1.5" fill="#fff" opacity="0.7"/><circle cx="189" cy="59" r="1.5" fill="#fff" opacity="0.95"/><circle cx="126" cy="159" r="2" fill="#fff" opacity="0.7"/><circle cx="152" cy="101" r="2" fill="#fff" opacity="0.5"/></g>
+                </g>
+                <rect width="240" height="180" rx="16" fill="none" stroke="#e8f1ff" stroke-width="8"/>
+                <path d="M120 0V180M0 90H240" stroke="#e8f1ff" stroke-width="4"/>
+            </svg>
         </div>
 
+        <div class="tree" aria-hidden="true">
+            <svg viewBox="0 0 120 190">
+                <rect x="52" y="164" width="16" height="22" rx="3" fill="#2b4572"/>
+                <path d="M60 22L96 80H80L106 124H88L116 170H4L32 124H14L40 80H24Z" fill="#3f6fb5" stroke="#3f6fb5" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M40 80Q60 94 82 82M32 124Q62 144 92 122M20 164Q60 180 104 160" fill="none" stroke="#e8f1ff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+                <g fill="#fff"><circle cx="52" cy="66" r="5"/><circle cx="74" cy="108" r="5"/><circle cx="44" cy="112" r="4"/><circle cx="62" cy="152" r="5"/><circle cx="88" cy="154" r="4"/></g>
+                <g fill="#9cc8ff"><circle cx="68" cy="58" r="4"/><circle cx="55" cy="100" r="4"/><circle cx="34" cy="150" r="5"/></g>
+                <path d="M60 2l5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1Z" fill="#fff"/>
+            </svg>
+        </div>
 
-        <!-- Lamp -->
-
-        <div
-            class="object lamp"
-            onclick="openModal(
+        <!-- Свет -->
+        <button type="button" class="object lamp" aria-label="Свет" onclick="openModal(
                 '💡',
                 'Свет',
                 'Ты любишь, когда свет переливается.<br><br>Поэтому здесь он никогда не остаётся совсем одинаковым.'
-            )"
-        >
-            🕯️
-        </div>
+            )">
+            <svg viewBox="0 0 60 100">
+                <circle cx="30" cy="24" r="24" fill="#cfe3ff" opacity=".16"/>
+                <path d="M30 8C40 22 40 34 30 36C20 34 20 22 30 8Z" fill="#fff"/>
+                <rect x="20" y="40" width="20" height="48" rx="4" fill="#dce9ff"/>
+                <rect x="10" y="86" width="40" height="9" rx="4.5" fill="#6ea8ff"/>
+            </svg>
+        </button>
 
+        <!-- Растение: маленькая ёлочка -->
+        <button type="button" class="object plant" aria-label="Растение" onclick="openModal(
+                '🌿',
+                'Растение',
+                'Оно пока маленькое.<br><br>Но это нормально. Некоторые вещи требуют времени.'
+            )">
+            <svg viewBox="0 0 100 130">
+                <path d="M50 8L72 42H62L82 70H68L88 96H12L32 70H18L38 42H28Z" fill="#5d93da" stroke="#5d93da" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M50 8L60 24Q50 30 40 24Z" fill="#fff"/>
+                <g fill="#fff"><circle cx="42" cy="58" r="3.5"/><circle cx="60" cy="80" r="3.5"/><circle cx="34" cy="86" r="3"/></g>
+                <path d="M30 98H70L64 126H36Z" fill="#e8f1ff"/>
+                <rect x="26" y="94" width="48" height="9" rx="4" fill="#fff"/>
+            </svg>
+        </button>
 
-        <!-- Sofa -->
-
-        <div
-            class="object sofa"
-            onclick="openModal(
+        <!-- Диван -->
+        <button type="button" class="object sofa" aria-label="Диван: можно просто посидеть" onclick="openModal(
                 '🛋️',
                 'Можно просто посидеть',
                 'Никуда не нужно идти.<br><br>Можешь просто посидеть здесь столько, сколько хочется.<br><br>Я могу посидеть рядом.'
-            )"
-        ></div>
+            )">
+            <svg viewBox="0 0 340 150">
+                <rect x="30" y="8" width="280" height="96" rx="34" fill="#3c67a8"/>
+                <rect x="8" y="52" width="52" height="76" rx="24" fill="#4c7dc4"/>
+                <rect x="280" y="52" width="52" height="76" rx="24" fill="#4c7dc4"/>
+                <rect x="46" y="76" width="248" height="52" rx="14" fill="#5a8cd2"/>
+                <path d="M170 80V122" stroke="#3c67a8" stroke-width="3"/>
+                <rect x="64" y="44" width="62" height="46" rx="16" fill="#eef5ff" transform="rotate(-8 95 67)"/>
+                <path d="M95 55v24M85 61l20 12M105 61l-20 12" stroke="#6ea8ff" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M52 128v14M288 128v14" stroke="#243f6c" stroke-width="10" stroke-linecap="round"/>
+            </svg>
+        </button>
 
-
-        <!-- Computer -->
-
-        <div
-            class="object computer"
-            onclick="openModal(
+        <!-- Компьютер -->
+        <button type="button" class="object computer" aria-label="Компьютер: наш Discord" onclick="openModal(
                 '💻',
                 'Наш Discord',
                 'То самое место, где мы можем оказаться рядом, даже когда между нами двенадцать часов.<br><br>Иногда разговариваем. Иногда молчим. Иногда происходит какая-то совершенно непонятная ерунда.'
-            )"
-        >
+            )">
+            <svg viewBox="0 0 180 160">
+                <rect x="24" y="4" width="132" height="86" rx="10" fill="#0a1a38" stroke="#dce9ff" stroke-width="5"/>
+                <path d="M70 62V44l20-16 20 16v18H96V50H84v12Z" fill="#9cc8ff"/>
+                <path d="M82 90h16l4 16H78Z" fill="#a9bfe4"/>
+                <rect x="0" y="106" width="180" height="10" rx="5" fill="#dce9ff"/>
+                <path d="M18 116v42M162 116v42" stroke="#6785b8" stroke-width="7" stroke-linecap="round"/>
+            </svg>
+        </button>
 
-            <div class="monitor"></div>
-
-        </div>
-
-
-        <div class="desk"></div>
-
-
-        <!-- Notebook -->
-
-        <div
-            class="object notebook"
-            onclick="openModal(
+        <!-- Блокнот -->
+        <button type="button" class="object notebook" aria-label="Блокнот: от меня" onclick="openModal(
                 '📖',
                 'От меня',
                 'Какие бы трудности и изменения мы ни проходили — мы всегда найдём дорогу обратно друг к другу.<br><br>Я знаю, что мы оба иногда боимся случайно ранить друг друга.<br><br>Но что бы ты ни сделал и что бы ни произошло — я всё равно буду с тобой.'
-            )"
-        >
-            📖
-        </div>
-
+            )">
+            <svg viewBox="0 0 100 70">
+                <path d="M4 10Q28 0 50 12Q72 0 96 10V62Q72 54 50 66Q28 54 4 62Z" fill="#f4f8ff"/>
+                <path d="M50 12V66" stroke="#9db8e4" stroke-width="2"/>
+                <path d="M14 22q14-4 26 2M14 33q14-4 26 2M14 44q14-4 26 2M60 24q12-6 26-2M60 35q12-6 26-2" fill="none" stroke="#6ea8ff" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+        </button>
 
         <div class="room-message">
-
-            <strong>
-                Кира, ты дома.
-            </strong>
-
-            <span>
-                можно просто побыть здесь
-            </span>
-
+            <strong>Кира, ты дома.</strong>
+            <span>можно просто побыть здесь</span>
         </div>
 
     </div>
@@ -2190,9 +642,7 @@ body.lights-out .lights-button {
 
         <div class="care-card">
 
-            <div class="care-icon">
-                🍵
-            </div>
+            <div class="care-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM17 11h1.5a2.5 2.5 0 0 1 0 5H16.5M8 3c-1 1.5 1 2.500 0 4M12 3c-1 1.500 1 2.500 0 4"/></svg></div>
 
             <h3>
                 Ты сегодня ел?
@@ -2212,7 +662,7 @@ body.lights-out .lights-button {
                     class="soft-button"
                     onclick="careFood('yes')"
                 >
-                    да 🌿
+                    да
                 </button>
 
                 <button
@@ -2231,9 +681,7 @@ body.lights-out .lights-button {
 
         <div class="care-card">
 
-            <div class="care-icon">
-                🌙
-            </div>
+            <div class="care-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.500 8.500 0 0 1 9.500 4 8.500 8.500 0 1 0 20 14.500z"/></svg></div>
 
             <h3>
                 Уже поздно?
@@ -2253,7 +701,7 @@ body.lights-out .lights-button {
                     class="soft-button"
                     onclick="lightsOut()"
                 >
-                    выключить свет 🌙
+                    выключить свет
                 </button>
 
                 <button
@@ -2973,12 +1421,14 @@ function careFood(answer) {
 let breathingInterval = null;
 let breathingTimeout = null;
 let breathingRunning = false;
+let breathingSteps = [];
 
 
 function startBreathing(duration) {
 
     clearInterval(breathingInterval);
-    clearTimeout(breathingTimeout);
+    clearInterval(breathingTimeout);
+    breathingSteps.forEach(clearTimeout);
 
     const circle =
         document.getElementById("breathCircle");
@@ -3022,7 +1472,7 @@ function startBreathing(duration) {
             "медленно";
 
 
-        setTimeout(() => {
+        breathingSteps.push(setTimeout(() => {
 
             if (!breathingRunning) return;
 
@@ -3033,10 +1483,10 @@ function startBreathing(duration) {
             status.textContent =
                 "просто побудь здесь";
 
-        }, 4000);
+        }, 4000));
 
 
-        setTimeout(() => {
+        breathingSteps.push(setTimeout(() => {
 
             if (!breathingRunning) return;
 
@@ -3047,7 +1497,7 @@ function startBreathing(duration) {
             status.textContent =
                 "ещё медленнее";
 
-        }, 5500);
+        }, 5500));
 
     }
 
@@ -3088,6 +1538,7 @@ function stopBreathing() {
 
     clearInterval(breathingInterval);
     clearInterval(breathingTimeout);
+    breathingSteps.forEach(clearTimeout);
 
     breathingRunning = false;
 
@@ -3423,7 +1874,7 @@ function hardMoment() {
     openModal(
         "🌿",
         "Эй.",
-        "Не надо сейчас всё решать.<br><br>Не надо становиться лучше прямо сейчас.<br><br>Можно просто остаться здесь.<br><br>Я всё ещё здесь.<br><br>И если захочешь - можно зайти в наш домик.<br><br><a href=\"https://discord.com/channels/1172818911998255175/1525792552056262798\" target=\"_blank\" style=\"color:#9bc3a7;text-decoration:none;\">🏠 пойти в домик →</a>"
+        "Не надо сейчас всё решать.<br><br>Не надо становиться лучше прямо сейчас.<br><br>Можно просто остаться здесь.<br><br>Я всё ещё здесь.<br><br>И если захочешь - можно зайти в наш домик.<br><br><a href=\"https://discord.com/channels/1172818911998255175/1525792552056262798\" target=\"_blank\" style=\"color:#bcd8ff;text-decoration:none;\">🏠 пойти в домик →</a>"
     );
 
 }
@@ -3473,6 +1924,101 @@ function secretMessage() {
     );
 
 }
+
+/* =========================================================
+   SNOW (мягкие размытые снежинки на фоне)
+========================================================= */
+(function () {
+    const canvas = document.getElementById("snow");
+    const ctx = canvas.getContext("2d");
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // каждую снежинку рисуем один раз с размытием, потом только копируем
+    function sprite(blur, crystal) {
+        const c = document.createElement("canvas");
+        c.width = c.height = 64;
+        const g = c.getContext("2d");
+        // рисуем за краем холста, видна только мягкая тень
+        g.shadowColor = "#eaf3ff";
+        g.shadowBlur = blur;
+        g.shadowOffsetX = 100;
+        g.translate(-68, 32);
+        g.strokeStyle = g.fillStyle = "#fff";
+        g.lineWidth = 2.5;
+        g.lineCap = "round";
+        g.beginPath();
+        if (crystal) {
+            for (let i = 0; i < 6; i++) {
+                g.moveTo(0, 0); g.lineTo(0, -20);
+                g.moveTo(-6, -18); g.lineTo(0, -12); g.lineTo(6, -18);
+                g.rotate(Math.PI / 3);
+            }
+            g.stroke();
+        } else {
+            g.arc(0, 0, 11, 0, Math.PI * 2);
+            g.fill();
+        }
+        return c;
+    }
+
+    const sprites = [sprite(8, false), sprite(4, true), sprite(14, false)];
+    let w = 0, h = 0, flakes = [], last = 0;
+
+    function make(i) {
+        const kind = i % 12 === 0 ? 2 : i % 4 === 0 ? 1 : 0;   // крупные, кристаллы, мелкие
+        const size = kind === 2 ? 40 + Math.random() * 36
+                   : kind === 1 ? 18 + Math.random() * 18
+                   : 7 + Math.random() * 11;
+        return {
+            kind, size,
+            x: Math.random() * w,
+            y: Math.random() * h,
+            speed: 12 + size * 0.7,
+            phase: Math.random() * 6.28,
+            spin: Math.random() - 0.5,
+            alpha: kind === 2 ? 0.22 : 0.35 + Math.random() * 0.45
+        };
+    }
+
+    function resize() {
+        const ratio = Math.min(window.devicePixelRatio || 1, 2);
+        const oldW = w;
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * ratio;
+        canvas.height = h * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        if (w !== oldW) {
+            flakes = Array.from({ length: Math.min(150, Math.round(w / 9) + 20) }, (_, i) => make(i));
+        }
+        draw(0, 0);
+    }
+
+    function draw(dt, t) {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+            f.y += f.speed * dt;
+            f.x += Math.sin(t * 0.7 + f.phase) * 14 * dt;
+            if (f.y > h + f.size) { f.y = -f.size; f.x = Math.random() * w; }
+            ctx.save();
+            ctx.globalAlpha = f.alpha;
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.phase + t * f.spin);
+            ctx.drawImage(sprites[f.kind], -f.size / 2, -f.size / 2, f.size, f.size);
+            ctx.restore();
+        }
+    }
+
+    function frame(now) {
+        draw(Math.min((now - last) / 1000, 0.05), now / 1000);
+        last = now;
+        requestAnimationFrame(frame);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    if (!still) requestAnimationFrame(frame);
+})();
 
 </script>
 
